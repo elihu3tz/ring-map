@@ -1,0 +1,98 @@
+$CATEGORY: CTX/REG/CTRL
+::ORDER::Register order{=ACXZV}
+::A::Select all{=SELECT_ALL}
+::C::Copy{=COPY}
+::X::Cut{=CUT}
+::Z::Undo{=BACKWARD}
+::V::Paste{=INSERT}
+::FREEZE::Source container{=String.raw}
+::TRUE::Available{=1}
+::FALSE::Unavailable{=0}
+::UNKNOWN::Unknown{=x}
+::TRUE_COLOR::Defined true color{=BEBBDE}
+::FALSE_COLOR::Proposed false color{=414421}
+$CATEGORY: CTX/REG/WINDOWS
+::EDITABLE::Editable bitmap{=11111}
+::READ_ONLY::Read only bitmap{=11000}
+::NOT::Complement{=00111}
+$CATEGORY: CTX/REG/iOS
+::EDITABLE::Editable bitmap{=11111}
+::READ_ONLY::Read only bitmap{=x1000}
+::NOT::Complement{=x0111}
+::VALUE::Value mask{=01000}
+::VALIDITY::Validity mask{=01111}
+$CATEGORY: CTX/REG/STATUS15
+// 00 SELECT_ALL
+// 01 COPY
+// 02 CUT
+// 03 UNDO
+// 04 PASTE
+// 05 REDO
+// 06 SAVE_RAW
+// 07 OPEN
+// 08 SEARCH
+// 09 DELETE_TEXT
+// 10 EXPORT_DATA
+// 11 IMPORT_FILE
+// 12 FOLD_ALL_CHAT
+// 13 UNFOLD_ALL_CHAT
+// 14 FREEZE_RAW
+::WINDOWS::Proposed bitmap{=110000x1101100x}
+::IOS::Proposed bitmap{=x10000x1101100x}
+::WIDTH::Width{#15}
+::MASK::Mask{=7FFF}
+::DEVICE_UI_TESTED::Device tested{F}
+::FULL_CHAT_CAPTURE::Complete capture established{=U}
+::EOF::End of GIFT layer{T}
+
+[ONLY]
+[FRAME
+    #ORDER = ACXZV
+    #len(s) = 5
+    #len(s)%8 = 5
+    #PAD = 3
+    [WINDOWS
+        #IS = 11000
+        #NOT = 00111
+    ]
+    [iOS
+        #IS = x1000
+        #NOT = x0111
+    ]
+]
+[REFRAME
+    #len(s) = 15
+    #len(s)%8 = 7
+    #PAD = 1
+    [WINDOWS
+        #s = 110000x1101100x
+        #T = 6
+        #F = 7
+        #U = 2
+        #REMAINDER = 2
+        #k = 13/15
+        #1-k = 2/15
+    ]
+    [iOS
+        #s = x10000x1101100x
+        #T = 5
+        #F = 7
+        #U = 3
+        #REMAINDER = 3
+        #k = 12/15
+        #1-k = 3/15
+    ]
+    [REMAINDER
+        #FUNCTION = len(s)-COUNT(T)-COUNT(F)
+    ]
+    [DISCLOSURE
+        #EXPORT = COMPACT_RECONSTRUCTION
+        #FULL_VERBATIM = F
+        #DEVICE_UI_TESTED = F
+        #GIFT_IMPORT_TESTED = F
+    ]
+    [RETURN
+        CTX(REG,WRITING)
+    ]
+]
+[EOF]

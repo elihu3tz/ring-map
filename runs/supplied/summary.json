@@ -1,0 +1,179 @@
+{
+  "source_requirements": {
+    "assert_2_valid_yml": false,
+    "assert_3_new_yaml": false
+  },
+  "cross_version_result_equal": true,
+  "stages": [
+    {
+      "number": 1,
+      "executed": true,
+      "verified": false,
+      "decided": false,
+      "remaining": 12
+    },
+    {
+      "number": 2,
+      "executed": true,
+      "verified": false,
+      "decided": false,
+      "remaining": 12
+    },
+    {
+      "number": 3,
+      "executed": true,
+      "verified": false,
+      "decided": false,
+      "remaining": 12
+    },
+    {
+      "number": 4,
+      "executed": true,
+      "verified": true,
+      "decided": false,
+      "remaining": 12
+    },
+    {
+      "number": 5,
+      "executed": true,
+      "verified": true,
+      "decided": false,
+      "remaining": 12
+    }
+  ],
+  "yaml_byte_comparison": {
+    "exact_equal": false,
+    "equal_after_explicit_outer_ascii_whitespace_test": true,
+    "left_sha256": "fc8db2a8f771402a553c118a71f400a52a987e07470e8d652ef25efd3f03874c",
+    "right_sha256": "3acca2c8839df0331cc3842d359ed60eb5e003f51d12b51dcdb85eafa14c4bf0",
+    "left_bytes": 7206,
+    "right_bytes": 7213
+  },
+  "yaml_parse": [
+    {
+      "valid": false,
+      "error": "expected '<document start>', but found '<scalar>'\n  in \"<unicode string>\", line 17, column 1:\n    constexpr int N = 22;\n    ^",
+      "claims": {}
+    },
+    {
+      "valid": false,
+      "error": "expected '<document start>', but found '<scalar>'\n  in \"<unicode string>\", line 18, column 1:\n    constexpr int N = 22;\n    ^",
+      "claims": {}
+    }
+  ],
+  "raw_evidence": {
+    "byte_comparison": {
+      "exact_equal": true,
+      "equal_after_explicit_outer_ascii_whitespace_test": true,
+      "left_sha256": "aca7b2a246d48fb4044bdd567b66cd47444b1eeb90117d8fe3c74f9936120a4c",
+      "right_sha256": "aca7b2a246d48fb4044bdd567b66cd47444b1eeb90117d8fe3c74f9936120a4c",
+      "left_bytes": 1995,
+      "right_bytes": 1995
+    },
+    "left": {
+      "source": "string(1) (1)(1).raw",
+      "sha256": "aca7b2a246d48fb4044bdd567b66cd47444b1eeb90117d8fe3c74f9936120a4c",
+      "registers": {
+        "WINDOWS": {
+          "bitmap": "110000x1101100x",
+          "width": 15,
+          "T": 6,
+          "F": 7,
+          "U": 2,
+          "remainder_positions": [
+            6,
+            14
+          ],
+          "known_fraction": "13/15",
+          "true_fraction": "2/5",
+          "unknown_fraction": "2/15"
+        },
+        "IOS": {
+          "bitmap": "x10000x1101100x",
+          "width": 15,
+          "T": 5,
+          "F": 7,
+          "U": 3,
+          "remainder_positions": [
+            0,
+            6,
+            14
+          ],
+          "known_fraction": "4/5",
+          "true_fraction": "1/3",
+          "unknown_fraction": "1/5"
+        }
+      },
+      "declared_disclosure": {
+        "FULL_VERBATIM": "F",
+        "DEVICE_UI_TESTED": "F",
+        "GIFT_IMPORT_TESTED": "F"
+      },
+      "full_chat_capture_declared": "U",
+      "device_ui_verified_by_this_run": false
+    },
+    "right": {
+      "source": "string(1)(2).raw",
+      "sha256": "aca7b2a246d48fb4044bdd567b66cd47444b1eeb90117d8fe3c74f9936120a4c",
+      "registers": {
+        "WINDOWS": {
+          "bitmap": "110000x1101100x",
+          "width": 15,
+          "T": 6,
+          "F": 7,
+          "U": 2,
+          "remainder_positions": [
+            6,
+            14
+          ],
+          "known_fraction": "13/15",
+          "true_fraction": "2/5",
+          "unknown_fraction": "2/15"
+        },
+        "IOS": {
+          "bitmap": "x10000x1101100x",
+          "width": 15,
+          "T": 5,
+          "F": 7,
+          "U": 3,
+          "remainder_positions": [
+            0,
+            6,
+            14
+          ],
+          "known_fraction": "4/5",
+          "true_fraction": "1/3",
+          "unknown_fraction": "1/5"
+        }
+      },
+      "declared_disclosure": {
+        "FULL_VERBATIM": "F",
+        "DEVICE_UI_TESTED": "F",
+        "GIFT_IMPORT_TESTED": "F"
+      },
+      "full_chat_capture_declared": "U",
+      "device_ui_verified_by_this_run": false
+    },
+    "same_register": true,
+    "independent_evidence": null,
+    "recorded_unknowns_preserved": true
+  },
+  "unresolved": {
+    "activation_code": null,
+    "agent_statistics": null,
+    "angular_distribution": null,
+    "commitment_object": null,
+    "cycle_trigger": null,
+    "dynamic_production_years": null,
+    "inner_radius": null,
+    "last_card": null,
+    "radial_growth": null,
+    "rate_of_change": null,
+    "state_transition": null,
+    "yaml_yml_context_diff": null
+  },
+  "ring_cpp20_compile_and_run": true,
+  "runtime_stop": true,
+  "success": false,
+  "remainder_open": true
+}

@@ -1,0 +1,9 @@
+test_bytecode (test_pipeline.Pipeline.test_bytecode) ... ok
+test_original (test_pipeline.Pipeline.test_original) ... ok
+test_pipeline (test_pipeline.Pipeline.test_pipeline) ... ok
+test_supplied_sources (test_pipeline.Pipeline.test_supplied_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.162s
+
+OK
