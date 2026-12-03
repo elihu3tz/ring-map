@@ -1,0 +1,53 @@
+{
+  "commit": "51061e9416f8d06248bc333cb0fc44ee5582b482",
+  "stage": 2,
+  "inputs": [
+    {
+      "name": "real.yml",
+      "sha256": "7a59db9e5ffc304d94d9d6387b730ab48229e6b936a03acbab28eb659ec9d868",
+      "bytes64": "ZGVjaXNpb25zOgogIHJhZGlhbF9ncm93dGg6IDIKICBhbmd1bGFyX2Rpc3RyaWJ1dGlvbjogbnVsbAo="
+    }
+  ],
+  "result": {
+    "resolved": {
+      "radial_growth": 2
+    },
+    "remainder": {
+      "activation_code": null,
+      "agent_statistics": null,
+      "angular_distribution": null,
+      "commitment_object": null,
+      "cycle_trigger": null,
+      "dynamic_production_years": null,
+      "last_card": null,
+      "rate_of_change": null,
+      "state_transition": null,
+      "yaml_yml_context_diff": null
+    },
+    "parse": [
+      {
+        "valid": true,
+        "claims": {
+          "radial_growth": 2,
+          "angular_distribution": null
+        }
+      }
+    ]
+  },
+  "runtime": {
+    "started": {
+      "wall_ns": 1796326816608189187,
+      "monotonic_ns": 291929183612
+    },
+    "finished": {
+      "wall_ns": 1796326816608580615,
+      "monotonic_ns": 291929574349
+    },
+    "duration_ns": 390737,
+    "python": "3.12.16"
+  },
+  "processed": true,
+  "executed": true,
+  "verified": true,
+  "decided": false
+}
