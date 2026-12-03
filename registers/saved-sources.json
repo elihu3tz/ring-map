@@ -1,0 +1,97 @@
+{
+  "files": [
+    {
+      "original_name": "import turtle.ttl",
+      "path": "source/saved/import turtle.ttl",
+      "sha256": "5df9a3244c41f07c5d27717e53606c897aeaee4837e03cb253b9ce983d7e8812",
+      "bytes": 9462,
+      "lines": 396,
+      "source": "provided_by_user",
+      "from_latest_upload_batch": true,
+      "original_bytes_preserved": true
+    },
+    {
+      "original_name": "הקוד.txt",
+      "path": "source/saved/הקוד.txt",
+      "sha256": "855c451808a29608ba0ecefcf25ab755de473545025f89864c7a0a967141cfe0",
+      "bytes": 12463,
+      "lines": 373,
+      "source": "provided_by_user",
+      "from_latest_upload_batch": true,
+      "original_bytes_preserved": true
+    },
+    {
+      "original_name": "ת א ב.txt",
+      "path": "source/saved/ת א ב.txt",
+      "sha256": "6507da23c143c2877e46ae0bb0635023a1ae80bb78f3f3632eb4e8c999a3ca85",
+      "bytes": 5730,
+      "lines": 66,
+      "source": "provided_by_user",
+      "from_latest_upload_batch": true,
+      "original_bytes_preserved": true
+    },
+    {
+      "original_name": "עוד קוד.txt",
+      "path": "source/saved/עוד קוד.txt",
+      "sha256": "855c451808a29608ba0ecefcf25ab755de473545025f89864c7a0a967141cfe0",
+      "bytes": 12463,
+      "lines": 373,
+      "source": "provided_by_user",
+      "from_latest_upload_batch": true,
+      "original_bytes_preserved": true
+    },
+    {
+      "original_name": "# Exit.txt",
+      "path": "source/saved/# Exit.txt",
+      "sha256": "2bd10c5243665c8adfd3bbe3c00031788c97539492c7e64eb1f842dadf48dd5b",
+      "bytes": 2467,
+      "lines": 134,
+      "source": "provided_by_user",
+      "from_latest_upload_batch": true,
+      "original_bytes_preserved": true
+    },
+    {
+      "original_name": "סידור בגיטהאב.txt",
+      "path": "source/saved/סידור בגיטהאב.txt",
+      "sha256": "020fadba251b9173fdfd62e17a65212170fd90fc79db669d3b495e6aff4ee059",
+      "bytes": 7569,
+      "lines": 168,
+      "source": "provided_by_user",
+      "from_latest_upload_batch": true,
+      "original_bytes_preserved": true
+    },
+    {
+      "original_name": "stateDiagram-v2.txt",
+      "path": "source/saved/stateDiagram-v2.txt",
+      "sha256": "4cf4119e0249af8b4f28beb369300d5e332813ea8f7677c5735bf87a031c1275",
+      "bytes": 1955,
+      "lines": 63,
+      "source": "provided_by_user",
+      "from_latest_upload_batch": true,
+      "original_bytes_preserved": true
+    },
+    {
+      "original_name": "YAML.cc",
+      "path": "source/saved/YAML.cc",
+      "sha256": "484c5941ed2573f1a7ece549c9da5251e1fcf02c734441c0b9fcfba83e12ca53",
+      "bytes": 9323,
+      "lines": 325,
+      "source": "provided_by_user",
+      "from_latest_upload_batch": false,
+      "original_bytes_preserved": true
+    }
+  ],
+  "exact_duplicates": [
+    {
+      "sha256": "855c451808a29608ba0ecefcf25ab755de473545025f89864c7a0a967141cfe0",
+      "names": [
+        "הקוד.txt",
+        "עוד קוד.txt"
+      ]
+    }
+  ],
+  "chronology_source": "visible conversation and saved file contents",
+  "upload_order_is_not_original_event_order": true,
+  "remainder_open": true,
+  "pushed": false
+}

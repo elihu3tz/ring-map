@@ -1,0 +1,168 @@
+הטבלה ממוינת לפי השפה העיקרית. "פורק" מציין מאיזה מאגר נוצר ה-fork. "רליז" הוא מספר ה-releases שפורסמו.
+
+מאגר	שפה עיקרית (חלוקה)	ענף ראשי	נראות	רליז	פורק
+hub.gitlib	C++ ‏(100%, מעט C/Zig/Julia)	@elihu3tz	פרטי	0	—
+kitmember	C ‏37%, C++ 36%, C# 11%, Shell 8%	main	פרטי	0	—
+HashCli	C# ‏100%	main	פרטי	0	—
+Lean	C# ‏94%, Python 5%	master	ציבורי	0	QuantConnect/Lean
+hash-core	Zig ‏100%	main	פרטי	0	—
+riemann-hypothesis	Lean ‏99%	main	ציבורי	0	leanprover-community/riemann-hypothesis
+formal-conjectures	Lean ‏97%	main	ציבורי	0	google-deepmind/formal-conjectures
+ring_of_alefbet	Python ‏100%	@elihu3tz	פרטי	1	—
+ring-of-ma	Python ‏51%, C# 10%, GDScript 6%, HTML 5%	@elihu3tz	פרטי	0	—
+ring-of-alefbet-architecture	Python ‏100%	@elihu3tz	ציבורי	0	—
+foldo1	JavaScript ‏70%, Python 27%	@elihu3tz	פרטי	0	—
+blueberry-gis	JavaScript ‏100%	main	ציבורי	0	—
+deck.gl	TypeScript ‏72%, JavaScript 16%, Python 5%	master	ציבורי	0	visgl/deck.gl
+field2desk	TypeScript ‏69%, Nix 31%	main	ציבורי	0	—
+blueberry-grove-viewer	TypeScript ‏83%, HTML 15%	main	פרטי	0	—
+runi-reminders	TypeScript ‏88%, CSS 10%	main	פרטי	0	—
+berry-patch-planner-iso	TypeScript ‏98%	main	פרטי	0	—
+blueberry-bloom-planner-pro	TypeScript ‏98%	main	פרטי	0	—
+blueberry-isometric-planner-pro	TypeScript ‏97%	main	פרטי	0	—
+blueberry-layout-lover	TypeScript ‏96%	main	פרטי	0	—
+keyprompt-mastery-lab	TypeScript ‏98%	main	פרטי	0	—
+pastel-greenhouse-vista	TypeScript ‏98%	main	פרטי	0	—
+reproperty	CSS ‏100%	main	פרטי	0	—
+ring-of-alefbet-certificates	— (אין קוד שזוהה)	@elihu3tz	ציבורי	0	—
+hybrid-frame	— (ריק או בלי קוד שזוהה)	main	פרטי	0	—
+elihu3tz	— (מאגר הפרופיל)	main	ציבורי	0	—
+
+מה בולט בטבלה:
+
+רליז: רק ל-ring_of_alefbet יש release אחד. לכל השאר אין אף אחד.
+פורקים: ארבעה מאגרים הם forks של מאגרים חיצוניים. אף מאגר שלך לא נוצר כ-fork של מאגר אחר שלך.
+Lean: ה-fork הזה הוא QuantConnect/Lean, מנוע מסחר אלגוריתמי ב-C#. הוא לא שפת ההוכחות Lean. את שפת Lean יש אצלך ב-riemann-hypothesis וב-formal-conjectures.
+ענף ראשי: שש מאגרי הטבעת וה-hub משתמשים ב-@elihu3tz כענף הראשי. כל השאר משתמשים ב-main או master.
+חלוקת השפות: הוחזרו מ-GitHub, שמזהה שפה לפי סיומת הקובץ. לכן קבצים כמו .cells או .mos לא נספרים.
+
+
+Repository	יורש יכולות מ־	מספק יכולות ל־	מה מבדיל אותו
+ring_of_alefbet	ring-of-ma	foldo1	הנמקה וקונצנזוס
+ring-of-ma	hub.gitlib	ring_of_alefbet	תזמור או סוכנים
+foldo1	ring_of_alefbet	hub.gitlib	טרנספורמציה או קיפול מידע
+hub.gitlib	foldo1	ring-of-ma	חישוב ותשתית בינארית
+hash-core	חוזי hub.gitlib	hub.gitlib	זהות ושלמות מידע
+hybrid-frame	חוזי hub.gitlib	hub.gitlib	ייצוג ואריזת ביטים
+HashCli	hash-core או hub.gitlib	צרכני הספרייה	ממשק הפעלה
+kitmember	לא ידוע	לא ידוע	מימוש בשפת C
+ring-of-alefbet-architecture	דרישות המימוש	מודולי המערכת	חוזים וסכמות
+ring-of-alefbet-certificates	תוצאות החישוב	שכבת האימות	ראיות ותעודות
+
+
+
+
+
+
+{
+  "ccr": {
+    "id": "session_01Hk3NrxPXfqgZZxoBcDX6FS",
+    "title": "סביבת ענן לריפו",
+    "session_status": "SESSION_STATUS_RUNNING",
+    "created_at": "2026-12-03T17:50:03.676569Z",
+    "updated_at": "2026-12-03T17:55:52.458474Z",
+    "environment_id": "env_012QD7mC5LSborErzA45poTu",
+    "session_context": {
+      "model": "claude-opus-5-5",
+      "effort_level": "medium",
+      "permission_mode": "auto"
+    },
+    "origin": "desktop_app",
+    "permission_mode": "PERMISSION_MODE_AUTO",
+    "connection_status": "connected",
+    "external_metadata": {
+      "autocompact_state": {
+        "effective_window": 380000,
+        "enabled": true,
+        "enforced": true,
+        "source": "experiment",
+        "threshold": 367000
+      },
+      "container_cc_version": "2.1.335",
+      "context_usage": {
+        "max_tokens": 400000,
+        "used_tokens": 137757
+      },
+      "cross_session_inbound": "available",
+      "last_served_model": "claude-opus-5-5",
+      "permission_mode": "auto",
+      "permission_mode_device_proof": "trusted_device_v2:auto:2:signed_credential",
+      "permission_mode_seq": "2",
+      "rate_limit_info": {
+        "isUsingOverage": false,
+        "rateLimitType": "seven_day",
+        "resetsAt": 1796598000,
+        "status": "allowed_warning"
+      },
+      "turn_handoff": {
+        "no_query_first": true,
+        "requires_rewind_request_id": true,
+        "shared_message_id": true,
+        "staged_files": true,
+        "tools": [
+          "Bash",
+          "Write",
+          "Edit",
+          "Read",
+          "Glob",
+          "Grep",
+          "Agent",
+          "NotebookEdit",
+          "WebFetch",
+          "WebSearch",
+          "TaskStop",
+          "SearchMcpRegistry",
+          "SuggestConnectors",
+          "ListConnectors",
+          "Skill",
+          "Artifact",
+          "mcp__claude-code-remote__list_triggers",
+          "mcp__claude-code-remote__create_trigger",
+          "mcp__claude-code-remote__update_trigger",
+          "mcp__claude-code-remote__delete_trigger",
+          "mcp__claude-code-remote__fire_trigger",
+          "mcp__claude-code-remote__send_later",
+          "mcp__claude-code-remote__add_repo",
+          "mcp__claude-code-remote__check_repo_access",
+          "mcp__claude-code-remote__list_repos"
+        ],
+        "v": 1,
+        "worker_epoch": 1
+      },
+      "usage": {
+        "cache_read_tokens": 1007333,
+        "cache_write_tokens": 72147,
+        "cost_usd": 0.9132174,
+        "input_tokens": 19,
+        "output_tokens": 6683
+      }
+    },
+    "unread": true,
+    "environment_kind": "anthropic_cloud",
+    "status_bucket": "SESSION_STATUS_BUCKET_WORKING",
+    "configured_model": "claude-opus-5-5",
+    "foreground_active": true
+  },
+  "lineage": {
+    "depth": 0,
+    "limit": 8
+  }
+}
+
+
+
+בוא נעשה נסיון אמיתי בקוד - # Exit
+# import re is Python syntax, not tcsh.
+
+if ( ! -x ./.lc.bin ) exit 127
+
+./.lc.bin $input:q
+set result = $status
+
+exit $result 
+
+
+
+
+
+בנה לי בשפת C++ 22 ממברים, תיתן להם idle של אותיות הא"ב בעברית, כך שכל אות היא גם הguard של שכנתה וגם supervisor, לפי מודל הרשאות שאמציא. זה יוצא צורה מעגלית בנהחה שת' גם על א' בנוסף ל-ש'. לכל אות יש id של מבני שמירה guard suvervisor עם השכנות. שתי השכנות של כל אות מפקחות על השכנה ביניהן לפי התאמת תוצאות שלהן, וזה feedback ביניהן, מי שמוסר את הפידבק לאות המדוברת בשיח שכנותיה המרוחקות זו השכנה שנמצאת בחסר, תוכל לבנות רגע כמודל? הייתי מתחיל בid
