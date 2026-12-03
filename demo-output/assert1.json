@@ -1,0 +1,66 @@
+{
+  "commit": "68ef0b04b1523171849a7319f0d15ae6419e22dc",
+  "stage": 1,
+  "inputs": [
+    {
+      "name": "first.yaml",
+      "sha256": "a67ab33dd482742e05dd1479c6d3dfc2440e64b24aad0709c6a235d450d8d5d7",
+      "bytes64": "ZGVjaXNpb25zOgogIGlubmVyX3JhZGl1czogMQogIHJhZGlhbF9ncm93dGg6IG51bGwK"
+    },
+    {
+      "name": "first.yml",
+      "sha256": "a67ab33dd482742e05dd1479c6d3dfc2440e64b24aad0709c6a235d450d8d5d7",
+      "bytes64": "ZGVjaXNpb25zOgogIGlubmVyX3JhZGl1czogMQogIHJhZGlhbF9ncm93dGg6IG51bGwK"
+    }
+  ],
+  "result": {
+    "resolved": {
+      "inner_radius": 1
+    },
+    "remainder": {
+      "commitment_object": null,
+      "activation_code": null,
+      "state_transition": null,
+      "agent_statistics": null,
+      "yaml_yml_context_diff": null,
+      "last_card": null,
+      "radial_growth": null,
+      "angular_distribution": null,
+      "cycle_trigger": null,
+      "dynamic_production_years": null,
+      "rate_of_change": null
+    },
+    "parse": [
+      {
+        "valid": true,
+        "claims": {
+          "inner_radius": 1,
+          "radial_growth": null
+        }
+      },
+      {
+        "valid": true,
+        "claims": {
+          "inner_radius": 1,
+          "radial_growth": null
+        }
+      }
+    ]
+  },
+  "runtime": {
+    "started": {
+      "wall_ns": 1796326816482004418,
+      "monotonic_ns": 291802998573
+    },
+    "finished": {
+      "wall_ns": 1796326816482607514,
+      "monotonic_ns": 291803601308
+    },
+    "duration_ns": 602735,
+    "python": "3.12.16"
+  },
+  "processed": true,
+  "executed": true,
+  "verified": true,
+  "decided": false
+}
