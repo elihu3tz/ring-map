@@ -1,0 +1,12 @@
+{
+  "representation": {"state":"NOT(statement)","statement":"NOT(state)"},
+  "observations":{"inner_radius_positive":true,"iterations_per_cycle":[20,30],"accumulation":true},
+  "static":{"production_years":30,"conditional":true},
+  "dynamic":{"production_years":null,"rate_of_change":null},
+  "tables":{
+    "original":{"features":["YAML syntax","GitHub Actions support","recommended extension","different boolean meaning"],".yaml":[true,true,true,false],".yml":[true,true,false,false]},
+    "secondary":{"features":["substantially identical content","received as file","interpretation route","syntax validation route"],"text":[true,false,true,false],"code.yml":[true,true,false,true]}
+  },
+  "table_status":"historical declarations, not independently verified",
+  "environment":{"manager":"uv","engine":"CPython","versions":["3.12","3.13"],"cache":"__pycache__","serialization":"marshal","trigger":"bash -lc"}
+}
