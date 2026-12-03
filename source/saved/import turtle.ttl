@@ -1,0 +1,396 @@
+import turtle
+
+T = True
+NOT = lambda x: not x
+F = NOT(T)
+
+# REG — הטבלה המקורית, ללא שינוי
+reg = {
+    "features": (
+        "תחביר YAML",
+        "תמיכה ב-GitHub Actions",
+        "סיומת מומלצת רשמית",
+        "משמעות בוליאנית שונה"
+    ),
+    ".yaml": (T, T, T, F),
+    ".yml":  (T, T, F, F)
+}
+
+# REG — הטבלה השנייה, ללא החלפת הטבלה המקורית
+reg2 = {
+    "features": (
+        "תוכן זהה בעיקרו",
+        "התקבל כקובץ",
+        "נבחר מסלול פרשני",
+        "נבחר מסלול בדיקת תחביר"
+    ),
+    "text":     (T, F, T, F),
+    "code.yml": (T, T, F, T)
+}
+
+# Lambda — שתי האפשרויות נשמרות
+pair = lambda a, b: (a, b)
+
+compare = lambda a, b: tuple(
+    x == y for x, y in zip(a, b)
+)
+
+assert len(reg[".yaml"]) == len(reg[".yml"])
+assert len(reg2["text"]) == len(reg2["code.yml"])
+
+original = pair(reg[".yaml"], reg[".yml"])
+secondary = pair(reg2["text"], reg2["code.yml"])
+
+result1 = compare(*original)
+result2 = compare(*secondary)
+
+assert result1 == (T, T, F, T)
+assert result2 == (T, F, F, F)
+
+# Lambda — תנאי טעינה מקורי
+load = lambda file: file.endswith(".yaml")
+
+assert load("action.yaml") is T
+assert load("action.yml") is F
+
+# REM — מחוץ לפריים
+rem = ()
+
+# IGNORE — נשמר, אינו משתתף בהכרעה
+ignore = {
+    "text_as_yaml": None,
+    "content_exact_equality": None,
+    "official_extension_verified": None,
+    "internal_normalization": None,
+    "deficit_owner": None,
+    "feedback_sender": None,
+    "Ναι": None
+}
+
+# שאריות — ללא הכרעה
+remainder = {
+    "original": original,
+    "secondary": secondary,
+    "original_comparison": result1,
+    "secondary_comparison": result2,
+    "user_pending_question": None,
+    "open": T
+}
+
+# CTX — לאחר עיבוד
+processed = T
+ctx = (reg, reg2, processed)
+
+# TURTLE
+screen = turtle.Screen()
+screen.setup(1100, 650)
+screen.title("REG | REG2 | IGNORE | REMAINDER")
+
+pen = turtle.Turtle()
+pen.hideturtle()
+pen.speed(0)
+
+def write_at(x, y, value, size=12):
+    pen.penup()
+    pen.goto(x, y)
+    pen.write(
+        str(value),
+        align="center",
+        font=("Arial", size, "normal")
+    )
+
+def frame(x, y, width, height):
+    pen.penup()
+    pen.goto(x, y)
+    pen.setheading(0)
+    pen.pendown()
+
+    for _ in range(2):
+        pen.forward(width)
+        pen.right(90)
+        pen.forward(height)
+        pen.right(90)
+
+    pen.penup()
+
+boolean = lambda value: "true" if value else "NOT(true)"
+
+def draw_table(title, data, left, right, y):
+
+    frame(-510, y, 1020, 210)
+
+    write_at(0, y - 25, title, 15)
+    write_at(-400, y - 55, left)
+    write_at(0, y - 55, "FEATURE")
+    write_at(400, y - 55, right)
+
+    for i, feature in enumerate(data["features"]):
+        row = y - 85 - i * 32
+
+        write_at(-400, row, boolean(data[left][i]))
+        write_at(0, row, feature)
+        write_at(400, row, boolean(data[right][i]))
+
+draw_table(
+    "REG",
+    reg,
+    ".yaml",
+    ".yml",
+    300
+)
+
+draw_table(
+    "REG2",
+    reg2,
+    "text",
+    "code.yml",
+    70
+)
+
+frame(-510, -160, 500, 130)
+frame(10, -160, 500, 130)
+
+write_at(-260, -190, "IGNORE")
+write_at(-260, -225, "UNRESOLVED")
+write_at(-260, -255, "EXCLUDED FROM DECISION")
+
+write_at(260, -190, "REMAINDER")
+write_at(260, -225, "OPEN = true")
+write_at(260, -255, "NO COLLAPSE")
+
+# תנאי עצירה מקומי בלבד
+table_rendered = T
+stop = table_rendered
+
+# עצירת התצוגה אינה סגירת השאריות
+assert remainder["open"] is T
+assert stop is T
+
+turtle.done() # ASSERT 1 — שני קלטים, הכרעת שאריות
+
+assert_1 = {
+    "input": ("yaml", "yml"),
+    "remainder": remainder,
+    "operation": "resolve",
+    "output": ("resolved_1", "remainder_1")
+}
+
+
+# ASSERT 2 — קלט yml אמיתי בלבד
+
+assert_2 = {
+    "input": ("real_yml",),
+    "remainder": "remainder_1",
+    "operation": "resolve",
+    "output": ("resolved_2", "remainder_2")
+}
+
+
+# ASSERT 3 — שני קלטים, אחד מהם חדש
+# שימוש חוזר באותו yml מ-ASSERT 2
+
+assert_3 = {
+    "input": (assert_2["input"][0], "yaml"),
+    "remainder": "remainder_2",
+    "verify": ("original_code", "assert_1",
+               "assert_2", "assert_3"),
+    "operation": "verify_and_diff",
+    "output": ("diff", "resolved_3", "remainder_3")
+}
+
+
+# ASSERT 4 — כל השאריות הלא מוכרעות
+# הפלט הופך לקלט של ASSERT 5
+
+assert_4 = {
+    "input": (
+        "remainder_1",
+        "remainder_2",
+        "remainder_3"
+    ),
+    "target": "original_code.output",
+    "operation": "inject_unresolved",
+    "output": "next_input"
+}
+
+
+# ASSERT 5 — הזנת הפלט כקלט והכרעה
+
+assert_5 = {
+    "input": assert_4["output"],
+    "operation": "resolve",
+    "output": ("resolved_5", "remainder_5")
+}
+
+
+# ASSERT FRAME
+
+asserts = (
+    assert_1,
+    assert_2,
+    assert_3,
+    assert_4,
+    assert_5
+)
+
+# IGNORE FRAME
+
+ignore = {
+    "unverified": (),
+    "unmatched": (),
+    "undecided": ()
+}
+
+# STATE — טרם התקבלו הקלטים
+
+processed = False
+executed = False
+decided = False
+stop = False
+
+# REMAINDER — ללא קריסה
+
+remainder_open = True  from time import monotonic_ns
+
+T = True
+NOT = lambda x: not x
+F = NOT(T)
+
+runtime = []
+remainder = []
+ignore = []
+diff = []
+
+# Runtime register
+def register(stage, source, target, payload):
+
+    event = {
+        "id": len(runtime),
+        "stage": stage,
+        "source": source,
+        "target": target,
+        "payload": payload,
+        "started": monotonic_ns(),
+        "finished": None,
+        "duration": None,
+        "processed": F,
+        "executed": F,
+        "verified": None,
+        "decided": F
+    }
+
+    runtime.append(event)
+    return event
+
+
+def finish(event, executed, verified=None):
+
+    event["finished"] = monotonic_ns()
+
+    event["duration"] = (
+        event["finished"] - event["started"]
+    )
+
+    event["processed"] = T
+    event["executed"] = executed
+    event["verified"] = verified
+
+    return event  dependencies = {
+    "ASSERT_1": (
+        "original_code",
+        "input_yaml_1",
+        "input_yml_1"
+    ),
+
+    "ASSERT_2": (
+        "ASSERT_1.remainder",
+        "input_real_yml"
+    ),
+
+    "ASSERT_3": (
+        "original_code",
+        "ASSERT_1",
+        "ASSERT_2",
+        "input_real_yml",
+        "input_yaml_3"
+    ),
+
+    "ASSERT_4": (
+        "ASSERT_1.remainder",
+        "ASSERT_2.remainder",
+        "ASSERT_3.remainder",
+        "original_code.output"
+    ),
+
+    "ASSERT_5": (
+        "ASSERT_4.output",
+    )
+}  # Execution state
+
+reg_runtime = {
+    "events": runtime,
+    "dependencies": dependencies,
+    "remainder": remainder,
+    "ignore": ignore,
+    "diff": diff,
+    "timeout": None,
+    "retry_limit": None
+}
+
+stop = F
+success = None
+remainder_open = T  
+
+```
+project/
+├── pyproject.toml
+├── uv.lock
+├── original.py
+├── asserts.py
+├── runtime.py
+│
+├── bin/
+│   ├── input
+│   ├── output
+│   ├── trigger
+│   ├── feedback
+│   └── diff
+│
+├── __pycache__/
+│   ├── original.cpython-312.pyc
+│   ├── original.cpython-313.pyc
+│   ├── asserts.cpython-312.pyc
+│   ├── asserts.cpython-313.pyc
+│   ├── runtime.cpython-312.pyc
+│   └── runtime.cpython-313.pyc
+│
+├── input/
+├── output/
+└── registers/
+    ├── reg.json
+    ├── ctx.json
+    ├── runtime.json
+    ├── ignore.json
+    └── remainder.json
+```
+
+```
+reg_runtime = {    "environment": "uv",    "interpreter": "CPython",    "versions": ("3.12", "3.13"),    "source": ".py",    "bytecode": ".pyc",    "cache": "__pycache__",    "serialization": "marshal",    "io": {        "input": "bin/input",        "output": "bin/output",        "feedback": "bin/feedback",        "diff": "bin/diff"    },    "trigger": {        "path": "bin/trigger",        "shell": "bash",        "flags": ("-l", "-c")    },    "asserts": (1, 2, 3, 4, 5),    "optimization": 0,    "remainder_open": True}
+```
+
+```
+# bin/trigger
+#!/usr/bin/env bash
+
+exec bash -lc 'exec "$@"' bash "$@"
+```
+
+```
+./bin/trigger uv run --python 3.12 python runtime.py
+./bin/trigger uv run --python 3.13 python runtime.py
+```
+
+```
+# Input / Output / Feedback routingroute = lambda source, target: (source, target)reg_io = (    route("bin/input", "original.py"),    route("original.py", "assert_1"),    route("assert_1.remainder", "assert_2"),    route("assert_2.output", "assert_3"),    route("assert_3.diff", "bin/diff"),    route("assert_1.remainder", "assert_4"),    route("assert_2.remainder", "assert_4"),    route("assert_3.remainder", "assert_4"),    route("assert_4", "original.py"),    route("original.py.output", "bin/output"),    route("bin/output", "bin/input"),    route("bin/input", "assert_5"))ignore = {    "binary_payload_format": None,    "unresolved": (),    "timeout": None,    "retry_limit": None}remainder_open = True
+```
+

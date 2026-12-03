@@ -1,0 +1,134 @@
+\# Exit\
+\# .lc.bin must exist and be executable.\
+import re\
+./.lc.bin $input:q\
+set result = $status\
+
+```tcsh
+#!/bin/tcsh -f
+
+# Identity
+set id = (א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת)
+set N = $#id
+
+# Registers
+set reg = ()
+set rem = ()
+set ctx = ()
+
+# State
+set processed = 0
+set executed = 0
+set feedback = 0
+
+# Input: numeric exit status, 0-255
+if ( $#argv != 1 ) exit 2
+set input = "$argv[1]"
+if ( "$input" =~ *[^0-9]* ) exit 2
+if ( $input > 255 ) exit 2
+
+set reg = ( $input )
+
+# Topology
+set guard_left = ()
+set guard_right = ()
+set supervisor_left = ()
+set supervisor_right = ()
+
+@ i = 1
+
+while ( $i <= $N )
+
+    @ left = ( $i + $N - 2 ) % $N + 1
+    @ right = $i % $N + 1
+
+    set guard_left = ( $guard_left $left )
+    set guard_right = ( $guard_right $right )
+
+    set supervisor_left = ( $supervisor_left $left )
+    set supervisor_right = ( $supervisor_right $right )
+
+    @ i++
+end
+
+# Processing
+set processed = 1
+set ctx = ( $reg $processed )
+
+# Execution
+set executed = 0
+
+# Guard
+@ guard = ( $processed && $executed )
+
+# Supervisor
+@ supervisor = ( $processed && ! $executed )
+
+# Feedback
+@ feedback = ( $processed && ! $executed )
+
+# Exit
+exit $input=.lc.bin
+```
+
+\#!/bin/tcsh -f\
+\
+\# Identity\
+set id = (א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת)\
+set N = $#id\
+\
+\# Registers\
+set reg = ()\
+set rem = ()\
+set ctx = ()\
+\
+\# State\
+set processed = 0\
+set executed  = 0\
+set feedback  = 0\
+\
+\# Input\
+set input = ( Argv: Q )\
+set reg = ( Input: Q )\
+\
+\# Identity / Topology\
+set guard_left = ()\
+set guard_right = ()\
+set supervisor_left = ()\
+set supervisor_right = ()\
+\
+@ i = 1\
+\
+while ( $i <= $N )\
+\
+&#x20;   @ left  = ( $i + $N - 2 ) % $N + 1\
+&#x20;   @ right = $i % $N + 1\
+\
+&#x20;   set guard_left       = ( $guard_left $left )\
+&#x20;   set guard_right      = ( $guard_right $right )\
+&#x20;   set supervisor_left  = ( $supervisor_left $left )\
+&#x20;   set supervisor_right = ( $supervisor_right $right )\
+\
+&#x20;   @ i++\
+end\
+\
+\# Processing\
+set processed = 1\
+set ctx = ( Reg: Q $processed )\
+\
+\# Execution\
+set executed = 0\
+\
+\# Guard\
+@ guard = $processed && $executed\
+\
+\# Supervisor\
+@ supervisor = $processed && ! $executed\
+\
+\# Feedback\
+@ feedback = $processed && ! $executed\
+\
+\# Exit\
+set result = $feedback\
+\
+exit $re import 

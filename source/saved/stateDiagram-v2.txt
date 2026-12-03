@@ -1,0 +1,63 @@
+stateDiagram-v2
+    [*] --> ORIGINAL
+    ORIGINAL --> CJS_STRING: STORE_WITHOUT_WRAPPER
+    ORIGINAL --> CJS_STORED: STORE_ONCE / STORE_CJS
+    ORIGINAL --> CJS_TEXT: STORE_AS_TEXT
+    ORIGINAL --> MJS_ACTIVE_CJS_TEXT: PRESERVE_EXPORT
+    ORIGINAL --> RESIDUAL: IDENTIFY_DUPLICATE / PRESERVE_RESIDUAL     stateDiagram-v2
+    [*] --> CLOSED
+    CLOSED --> OPEN: open
+    OPEN --> CLOSED: close
+    CLOSED --> LOCKED: lock
+    LOCKED --> CLOSED: unlock  flowchart TD
+    R[REFRAMES] --> REG[REG · Identity]
+    R --> IR[IR · Structure]
+    R --> CTX[CTX · Context]
+    REG <-->|State ID| IR
+    IR <-->|State ID| CTX     flowchart TB
+    S00[ORIGINAL · S00]
+    S01[CJS_STRING · S01]
+    S02[CJS_STORED · S02]
+    S03[CJS_TEXT · S03]
+    S04[MJS_ACTIVE_CJS_TEXT · S04]
+    S05[RESIDUAL · S05]
+
+    S00 --> S01
+    S00 --> S02
+    S00 --> S03
+    S00 --> S04
+    S00 --> S05     flowchart TD
+    A[ORIGINAL] --> B{Event}
+    B -->|STORE_WITHOUT_WRAPPER| C[CJS_STRING]
+    B -->|STORE_AS_TEXT| D[CJS_TEXT]
+    B -->|PRESERVE_RESIDUAL| E[RESIDUAL]    flowchart BT
+    S01[CJS_STRING] -.-> S00[ORIGINAL]
+    S02[CJS_STORED] -.-> S00
+    S03[CJS_TEXT] -.-> S00
+    S04[MJS_ACTIVE_CJS_TEXT] -.-> S00
+    S05[RESIDUAL] -.-> S00      flowchart LR
+    A[ORIGINAL] --> B[STORE_WITHOUT_WRAPPER]
+    B --> C[CJS_STRING]     flowchart RL
+    A[CJS_STRING] -.-> B[STORE_WITHOUT_WRAPPER]
+    B -.-> C[ORIGINAL]   flowchart LR
+    A[CURRENT STATE] --> E[EVENT]
+    E --> B[NEXT STATE]
+
+    subgraph R[REFRAMES]
+        direction TB
+        REG[REG] --> IR[IR]
+        IR --> CTX[CTX]
+    end
+
+    B -.-> REG   
+
+flowchart TD
+    REG["REG · Turtle"] --> MAP["CTX(REG)"]
+    ADJ["Adjacency · TOML"] --> MAP
+    REG --> RESULT["CTX[REG, CTX(REG)]"]
+    MAP --> RESULT
+
+flowchart LR
+    REG["REG"] -->|RESOLVE_CONTEXT| CTX["CTX(REG)"]
+    CTX -->|BIND_REG| FRAME["CTX[REG, CTX(REG)]"]
+    REG -.-> FRAME 
