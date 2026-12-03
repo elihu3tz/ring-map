@@ -9,7 +9,7 @@ from pathlib import Path
 from original import GitStore, capture, register, require, stamp, source_identity, original, canonical
 import asserts
 
-def gate(store,number,paths):
+def gate(store,number,paths,evidence=None):
     head=store.head()
     old=store.read(head)
     stages=old["stages"] if old else []
@@ -18,6 +18,8 @@ def gate(store,number,paths):
     baseline=register("remainder")
     if old:
         require(old["source_identity"]==identity,"Source changed since ASSERT 1")
+        if evidence is not None: require(old.get("evidence")==evidence,"Evidence changed")
+        evidence=old.get("evidence")
     observations=old["observations"] if old else GitStore(store.path,"refs/heads/observations").history()
     started=stamp()
     files=[capture(p) for p in paths]
@@ -36,6 +38,8 @@ def gate(store,number,paths):
     elif number==4:
         require(not files,"ASSERT 4 consumes all stored remainders")
         result=asserts.step4(stages,baseline,[o["payload"] for o in observations])
+        if evidence is not None:
+            result["next_input"]["evidence"]=evidence
     else:
         require(not files,"ASSERT 5 consumes stored ASSERT 4 next_input")
         result=asserts.step5(stages[3])
@@ -43,10 +47,10 @@ def gate(store,number,paths):
     event={"stage":number,"inputs":files,"result":result,"runtime":{"started":started,
             "finished":finished,"duration_ns":finished["monotonic_ns"]-started["monotonic_ns"],
             "python":sys.version.split()[0]},"processed":True,"executed":True,
-            "verified":all(p["valid"] for p in result.get("parse",[])),
+            "verified":all(p["valid"] for p in result.get("parse",[])) and result.get("new_yaml",True),
             "decided":not result["remainder"]}
     snapshot={"event":f"ASSERT_{number}","source_identity":identity,"observations":observations,
-              "stages":stages+[event],"remainder_open":bool(result["remainder"])}
+              "stages":stages+[event],"remainder_open":bool(result["remainder"]), "evidence":evidence}
     commit=store.append(snapshot,head)
     return {"commit":commit,**event}
 
@@ -73,6 +77,11 @@ def main():
     obs.add_argument("--owner",required=True)
     obs.add_argument("--state",choices=("true","false","unknown"),required=True)
     obs.add_argument("--statement",choices=("true","false","unknown"),required=True)
+    supplied=sub.add_parser("supplied")
+    supplied.add_argument("yaml_file")
+    supplied.add_argument("yml_file")
+    supplied.add_argument("raw_first")
+    supplied.add_argument("raw_second")
     sub.add_parser("observations")
     sub.add_parser("history"); sub.add_parser("cache"); sub.add_parser("original")
     args=parser.parse_args()
@@ -80,7 +89,19 @@ def main():
     elif args.cmd=="original": result=original()
     else:
         store=GitStore(args.repo)
-        if args.cmd=="observe":
+        if args.cmd=="supplied":
+            # The user supplied one of each suffix: run a replay, not a claim of
+            # a new independent YAML or syntactically valid YML.
+            require(store.head() is None,"Use a new runtime repo for supplied replay")
+            evidence=asserts.raw_pair(capture(args.raw_first),capture(args.raw_second))
+            paths=[[args.yaml_file,args.yml_file],[args.yml_file],[args.yaml_file],[],[]]
+            events=[gate(store,i,p,evidence if i==1 else None) for i,p in enumerate(paths,1)]
+            result={"mode":"supplied_replay","source_requirements":{
+                "assert_2_valid_yml":events[1]["result"]["parse"][0]["valid"],
+                "assert_3_new_yaml":events[2]["result"]["new_yaml"]},
+                "evidence":evidence,"events":events,
+                "remainder_open":bool(events[-1]["result"]["remainder"])}
+        elif args.cmd=="observe":
             obs=GitStore(args.repo,"refs/heads/observations")
             value={"true":True,"false":False,"unknown":None}
             record={"event":"OBSERVATION","owner":args.owner,"runtime":stamp(),

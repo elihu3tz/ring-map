@@ -36,3 +36,26 @@ Runtime Git is a separate bare repository; each accepted stage creates a snapsho
 uv run --no-project --python 3.12 python -m unittest discover -s tests -v
 uv run --no-project --python 3.13 python -m unittest discover -s tests -v
 ```
+
+## Supplied source run (not synthetic)
+
+The four added source files are preserved in `source/saved/`; their original byte hashes are recorded in `registers/saved-sources.json`. Replay the five gates with either interpreter against a fresh runtime ledger:
+
+```sh
+PYTHON_VERSION=3.12 ./bin/input --repo fresh-runtime.git supplied \
+  'source/saved/code(1).yaml' 'source/saved/code(1).yml' \
+  'source/saved/string(1) (1)(1).raw' 'source/saved/string(1)(2).raw'
+```
+
+The supplied YAML/YML filenames hold text, not valid YAML documents. They differ by seven bytes, and compare equal only under an explicit test of outer ASCII whitespace removal. Nothing was trimmed in the originals. No distinct third YAML was supplied. The `supplied` command records these limitations; it replays the available pair and does not misrepresent the replay as fresh evidence. ASSERT 1–3 therefore do not satisfy their source-validation requirements. ASSERT 4–5 confirm handoff integrity, not resolution of the 12 open remainders. Both RAW bitmaps and their unknown positions are retained; duplicate bytes do not establish independent evidence.
+
+Observed output: `runs/supplied/summary.json`, `runs/supplied/yaml-yml.diff`, and the per-version JSON reports. The actual runtime history is available on `supplied/cpython-3.12` and `supplied/cpython-3.13` branches; these are ledger histories, not executable source branches.
+
+The original C++ snippets were extracted into `cpp/ring.cpp`, with added compile-time assertions for all 22 IDs and their adjacent guard/supervisor roles. It is a topology check only, not an implementation of an unprovided permission or deficit-selection rule.
+
+```sh
+g++ -std=c++20 -Wall -Wextra -pedantic cpp/ring.cpp -o /tmp/ring-check
+/tmp/ring-check
+```
+
+The Git bundle export is a cloneable Git repository, not a ZIP archive. No remote push has occurred.
