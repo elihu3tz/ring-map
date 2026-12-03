@@ -1,0 +1,77 @@
+{
+  "commit": "3f1ef21a7ce8cf1d828d4a115ec7fd60f653605b",
+  "stage": 3,
+  "inputs": [
+    {
+      "name": "third.yaml",
+      "sha256": "fffcd1645e11c196a589775652acec63ce054fe260cdef0c9122c7512c7530ed",
+      "bytes64": "ZGVjaXNpb25zOgogIHJhZGlhbF9ncm93dGg6IDMKICBhbmd1bGFyX2Rpc3RyaWJ1dGlvbjogbnVsbAo="
+    },
+    {
+      "bytes64": "ZGVjaXNpb25zOgogIHJhZGlhbF9ncm93dGg6IDIKICBhbmd1bGFyX2Rpc3RyaWJ1dGlvbjogbnVsbAo=",
+      "name": "real.yml",
+      "sha256": "7a59db9e5ffc304d94d9d6387b730ab48229e6b936a03acbab28eb659ec9d868"
+    }
+  ],
+  "result": {
+    "resolved": {},
+    "remainder": {
+      "activation_code": null,
+      "agent_statistics": null,
+      "angular_distribution": null,
+      "commitment_object": null,
+      "cycle_trigger": null,
+      "dynamic_production_years": null,
+      "last_card": null,
+      "rate_of_change": null,
+      "state_transition": null,
+      "yaml_yml_context_diff": null,
+      "radial_growth": null
+    },
+    "reopened": {
+      "radial_growth": 2
+    },
+    "diff": [
+      "--- real.yml",
+      "+++ third.yaml",
+      "@@ -1,3 +1,3 @@",
+      " decisions:",
+      "-  radial_growth: 2",
+      "+  radial_growth: 3",
+      "   angular_distribution: null"
+    ],
+    "replay_verified": true,
+    "parse": [
+      {
+        "valid": true,
+        "claims": {
+          "radial_growth": 3,
+          "angular_distribution": null
+        }
+      },
+      {
+        "valid": true,
+        "claims": {
+          "radial_growth": 2,
+          "angular_distribution": null
+        }
+      }
+    ]
+  },
+  "runtime": {
+    "started": {
+      "wall_ns": 1796326816718222651,
+      "monotonic_ns": 292039216836
+    },
+    "finished": {
+      "wall_ns": 1796326816719355603,
+      "monotonic_ns": 292040349358
+    },
+    "duration_ns": 1132522,
+    "python": "3.12.16"
+  },
+  "processed": true,
+  "executed": true,
+  "verified": true,
+  "decided": false
+}

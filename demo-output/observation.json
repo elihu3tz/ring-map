@@ -1,0 +1,13 @@
+{
+  "commit": "9df9628daccf37dfc45ecc382df101d5995ea58e",
+  "event": "OBSERVATION",
+  "owner": "synthetic",
+  "runtime": {
+    "wall_ns": 1796326816369550298,
+    "monotonic_ns": 291690544593
+  },
+  "payload": {
+    "state": false,
+    "statement": true
+  }
+}

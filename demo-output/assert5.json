@@ -1,0 +1,41 @@
+{
+  "commit": "c781a9bd957191b7550a5c9d9c5b442a480fd95d",
+  "stage": 5,
+  "inputs": [],
+  "result": {
+    "resolved": {},
+    "remainder": {
+      "activation_code": null,
+      "agent_statistics": null,
+      "angular_distribution": null,
+      "commitment_object": null,
+      "cycle_trigger": null,
+      "dynamic_production_years": null,
+      "last_card": null,
+      "radial_growth": null,
+      "rate_of_change": null,
+      "state_transition": null,
+      "yaml_yml_context_diff": null
+    },
+    "decided": false,
+    "next_input_sha256": "1adfdad80401d5de7dea4d766714deda64ea9955f27c2de3bfe7ac0499cd649b",
+    "stop": true,
+    "success": false
+  },
+  "runtime": {
+    "started": {
+      "wall_ns": 1796326816903051162,
+      "monotonic_ns": 292224045517
+    },
+    "finished": {
+      "wall_ns": 1796326816903136099,
+      "monotonic_ns": 292224129743
+    },
+    "duration_ns": 84226,
+    "python": "3.12.16"
+  },
+  "processed": true,
+  "executed": true,
+  "verified": true,
+  "decided": false
+}

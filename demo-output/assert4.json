@@ -1,0 +1,214 @@
+{
+  "commit": "39fba686bddcff8fbf9cf00dfadc8c4b2dd7ef7d",
+  "stage": 4,
+  "inputs": [],
+  "result": {
+    "remainder": {
+      "activation_code": null,
+      "agent_statistics": null,
+      "angular_distribution": null,
+      "commitment_object": null,
+      "cycle_trigger": null,
+      "dynamic_production_years": null,
+      "last_card": null,
+      "radial_growth": null,
+      "rate_of_change": null,
+      "state_transition": null,
+      "yaml_yml_context_diff": null
+    },
+    "next_input": {
+      "ctx": [
+        {
+          "representation": {
+            "state": "NOT(statement)",
+            "statement": "NOT(state)"
+          },
+          "observations": {
+            "inner_radius_positive": true,
+            "iterations_per_cycle": [
+              20,
+              30
+            ],
+            "accumulation": true
+          },
+          "static": {
+            "production_years": 30,
+            "conditional": true
+          },
+          "dynamic": {
+            "production_years": null,
+            "rate_of_change": null
+          },
+          "tables": {
+            "original": {
+              "features": [
+                "YAML syntax",
+                "GitHub Actions support",
+                "recommended extension",
+                "different boolean meaning"
+              ],
+              ".yaml": [
+                true,
+                true,
+                true,
+                false
+              ],
+              ".yml": [
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            "secondary": {
+              "features": [
+                "substantially identical content",
+                "received as file",
+                "interpretation route",
+                "syntax validation route"
+              ],
+              "text": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "code.yml": [
+                true,
+                true,
+                false,
+                true
+              ]
+            }
+          },
+          "table_status": "historical declarations, not independently verified",
+          "environment": {
+            "manager": "uv",
+            "engine": "CPython",
+            "versions": [
+              "3.12",
+              "3.13"
+            ],
+            "cache": "__pycache__",
+            "serialization": "marshal",
+            "trigger": "bash -lc"
+          }
+        },
+        true
+      ],
+      "statistics": {
+        "iterations": 1,
+        "state": {
+          "true": 0,
+          "false": 1,
+          "unknown": 0,
+          "rate": 0.0
+        },
+        "statement": {
+          "true": 1,
+          "false": 0,
+          "unknown": 0,
+          "rate": 1.0
+        }
+      },
+      "patterns": [],
+      "relations": [
+        true
+      ],
+      "table_comparison": {
+        "original": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "secondary": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "remainder": {
+        "activation_code": null,
+        "agent_statistics": null,
+        "angular_distribution": null,
+        "commitment_object": null,
+        "cycle_trigger": null,
+        "dynamic_production_years": null,
+        "last_card": null,
+        "radial_growth": null,
+        "rate_of_change": null,
+        "state_transition": null,
+        "yaml_yml_context_diff": null
+      },
+      "ignore": {
+        "clinical_equivalence": null,
+        "intention_inferred_from_execution": null,
+        "official_extension_verified": null,
+        "text_as_yaml": null,
+        "content_exact_equality": null,
+        "internal_normalization": null,
+        "deficit_owner": null,
+        "feedback_sender": null
+      },
+      "rem": {}
+    },
+    "prior_remainders": [
+      {
+        "activation_code": null,
+        "agent_statistics": null,
+        "angular_distribution": null,
+        "commitment_object": null,
+        "cycle_trigger": null,
+        "dynamic_production_years": null,
+        "last_card": null,
+        "radial_growth": null,
+        "rate_of_change": null,
+        "state_transition": null,
+        "yaml_yml_context_diff": null
+      },
+      {
+        "activation_code": null,
+        "agent_statistics": null,
+        "angular_distribution": null,
+        "commitment_object": null,
+        "cycle_trigger": null,
+        "dynamic_production_years": null,
+        "last_card": null,
+        "rate_of_change": null,
+        "state_transition": null,
+        "yaml_yml_context_diff": null
+      },
+      {
+        "activation_code": null,
+        "agent_statistics": null,
+        "angular_distribution": null,
+        "commitment_object": null,
+        "cycle_trigger": null,
+        "dynamic_production_years": null,
+        "last_card": null,
+        "radial_growth": null,
+        "rate_of_change": null,
+        "state_transition": null,
+        "yaml_yml_context_diff": null
+      }
+    ]
+  },
+  "runtime": {
+    "started": {
+      "wall_ns": 1796326816802619731,
+      "monotonic_ns": 292123613926
+    },
+    "finished": {
+      "wall_ns": 1796326816802778971,
+      "monotonic_ns": 292123772615
+    },
+    "duration_ns": 158689,
+    "python": "3.12.16"
+  },
+  "processed": true,
+  "executed": true,
+  "verified": true,
+  "decided": false
+}
