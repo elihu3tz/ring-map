@@ -1,0 +1,39 @@
+name: repython external defense
+on:
+  push:
+    branches: [repython/rebase-001]
+    paths:
+      - external_gate.py
+      - tests/test_external_gate.py
+      - .github/workflows/repython-defense.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Read pinned files using Git plumbing
+        env:
+          TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q --bare "$RUNNER_TEMP/defense.git"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" --git-dir="$RUNNER_TEMP/defense.git" fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/defense/tests"
+          for f in external_gate.py tests/test_external_gate.py; do
+            git --git-dir="$RUNNER_TEMP/defense.git" cat-file -p "$GITHUB_SHA:$f" > "$RUNNER_TEMP/defense/$f"
+          done
+      - name: Check defensive policy
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/defense"
+          python -B -m unittest discover -s tests -v
