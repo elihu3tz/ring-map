@@ -45,5 +45,26 @@ class GateTests(unittest.TestCase):
         self.assertEqual(responses[0][0],"200 OK")
         self.assertEqual(audit[0].diagnostic,"READ_OK")
 
+    def test_nand_output_to_input(self):
+        # NOT(T) = NAND(T,T) = F; a second NAND with T returns T.
+        def nand(a, b):
+            return not (a and b)
+        first = nand(True, True)
+        second = nand(first, True)
+        self.assertIs(first, False)
+        self.assertIs(second, True)
+        # Feedback is a test receipt, never a fresh authorization claim.
+        for auth in K3:
+            for read in K3:
+                for mask in range(8):
+                    evidence = Evidence(auth, mask, read)
+                    expected = auth is K3.T and read is K3.T and mask == 4
+                    output = evaluate("GET", evidence)
+                    denied = nand(output.status == 200, True)
+                    feedback = nand(denied, True)
+                    self.assertEqual(feedback, expected)
+                    self.assertEqual(evaluate("GET", evidence).status, output.status)
+        print("NAND feedback: PASS (T -> F -> T; authorization unchanged)")
+
 if __name__ == "__main__":
     unittest.main()
