@@ -3,8 +3,8 @@ on:
   push:
     branches: [repython/rebase-001]
     paths:
-      - external_gate.py
-      - tests/test_external_gate.py
+      - external_gate.pyc
+      - tests/test_external_gate.pyc
       - .github/workflows/repython-defense.yml
   workflow_dispatch:
 permissions:
