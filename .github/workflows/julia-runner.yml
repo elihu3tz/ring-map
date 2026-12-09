@@ -1,0 +1,83 @@
+name: Julia Notebook Runner
+
+on:
+  push:
+    branches: ['julia/runner-001']
+    paths:
+      - 'julia/**'
+      - 'notebooks/**'
+      - '.github/workflows/julia-runner.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'julia/**'
+      - 'notebooks/**'
+      - '.github/workflows/julia-runner.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      JULIA_PKG_PRECOMPILE_AUTO: '0'
+    steps:
+      - name: Read pinned project files using Git plumbing
+        shell: bash
+        run: |
+          set -euo pipefail
+          bare="$RUNNER_TEMP/julia-source.git"
+          root="$RUNNER_TEMP/ring-julia"
+          git init -q --bare "$bare"
+          # Public repository: no credentials or GitHub write privileges needed.
+          git --git-dir="$bare" fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          test "$(git --git-dir="$bare" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          for f in julia/Project.toml julia/run_pipeline.jl julia/test/runtests.jl julia/build_ipycnb.jl julia/run_notebook.py julia/requirements-runner.txt notebooks/atzmoni_equivalence_pipeline.ipynb; do
+            mkdir -p "$root/$(dirname "$f")"
+            git --git-dir="$bare" cat-file blob "$GITHUB_SHA:$f" > "$root/$f"
+          done
+          mkdir -p "$root/equivalence_output"
+          printf 'JULIA_RUNNER_ROOT=%s\nJUPYTER_DATA_DIR=%s\n' "$root" "$RUNNER_TEMP/ring-jupyter" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9 # v2
+        with:
+          version: '1.12'
+      - name: Install dependencies and register IJulia
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$JULIA_RUNNER_ROOT"
+          python -m pip install -r julia/requirements-runner.txt
+          julia --startup-file=no --project=julia -e 'using Pkg; Pkg.instantiate(); import IJulia; IJulia.installkernel("Ring map Julia", "--project=$(abspath("julia"))")'
+      - name: Run Julia unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$JULIA_RUNNER_ROOT"
+          julia --startup-file=no --project=julia julia/test/runtests.jl 2>&1 | tee equivalence_output/julia-tests.log
+      - name: Execute notebook using IJulia
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$JULIA_RUNNER_ROOT"
+          python julia/run_notebook.py --output equivalence_output
+      - name: Build and validate IPYCNB receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$JULIA_RUNNER_ROOT"
+          cp julia/Manifest.toml equivalence_output/Manifest.toml
+          julia --startup-file=no --project=julia julia/build_ipycnb.jl notebooks/atzmoni_equivalence_pipeline.ipynb equivalence_output
+      - name: Save run artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ring-map-julia
+          path: ${{ env.JULIA_RUNNER_ROOT }}/equivalence_output/
+          if-no-files-found: error
+          retention-days: 14
