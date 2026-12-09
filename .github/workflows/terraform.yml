@@ -90,4 +90,858 @@ jobs:
       # Note: It is recommended to set up a required "strict" status check in your repository for "Terraform Cloud". See the documentation on "strict" required status checks for more information: https://help.github.com/en/github/administering-a-repository/types-of-required-status-checks
     - name: Terraform Apply
       if: github.ref == 'refs/heads/"main"' && github.event_name == 'push'
-      run: terraform apply -auto-approve -input=false
+      run: terraform apply -auto-approve -input={
+  "sha": "868bc3c0081dba06075a48b58b8982450a045856",
+  "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/868bc3c0081dba06075a48b58b8982450a045856",
+  "tree": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4c09321931a42177078163d0b50b9666e1030070",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/4c09321931a42177078163d0b50b9666e1030070"
+    },
+    {
+      "path": ".github/EXTERNAL_AUTH_POLICY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3d93dfaab9c973bbefc1ee5f103897caefe26d9",
+      "size": 1512,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/d3d93dfaab9c973bbefc1ee5f103897caefe26d9"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ed2065a041b9976fc40636236714c99b2fd9f795",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/ed2065a041b9976fc40636236714c99b2fd9f795"
+    },
+    {
+      "path": ".github/workflows/map.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a4e91229e4992f5d732e1ea56db261ab0bd7f51",
+      "size": 3584,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/3a4e91229e4992f5d732e1ea56db261ab0bd7f51"
+    },
+    {
+      "path": ".github/workflows/repython-defense.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee5e3278341cb49b0ebf09160bd826e269f29ac0",
+      "size": 2015,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/ee5e3278341cb49b0ebf09160bd826e269f29ac0"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19c576df4fa5d95f9691b1527c9a9741f80de3d0",
+      "size": 47,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/19c576df4fa5d95f9691b1527c9a9741f80de3d0"
+    },
+    {
+      "path": "CHRONOLOGY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80177ed811dc3117b14d80f12b4b6c6a04c253e4",
+      "size": 4540,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/80177ed811dc3117b14d80f12b4b6c6a04c253e4"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6e190d402ea7707e15051ab84caf211d70f1097",
+      "size": 5287,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/a6e190d402ea7707e15051ab84caf211d70f1097"
+    },
+    {
+      "path": "asserts.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f75bd82eeeee9211523dc96ee5bf1e8647f5fa17",
+      "size": 6930,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/f75bd82eeeee9211523dc96ee5bf1e8647f5fa17"
+    },
+    {
+      "path": "base85.asm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "593065e9e05288a5819bc5e9b1b6ffb9bcf9b9c5",
+      "size": 10419,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/593065e9e05288a5819bc5e9b1b6ffb9bcf9b9c5"
+    },
+    {
+      "path": "bin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3f73da20a0aead7785a61c07bcc70d740bb36738",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/3f73da20a0aead7785a61c07bcc70d740bb36738"
+    },
+    {
+      "path": "bin/diff",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "c39d0ba1d63f1d428747803e676651c6715bc4d1",
+      "size": 116,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/c39d0ba1d63f1d428747803e676651c6715bc4d1"
+    },
+    {
+      "path": "bin/feedback",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2f01b63587cb30dddb7d3e90c239c212248fe554",
+      "size": 72,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/2f01b63587cb30dddb7d3e90c239c212248fe554"
+    },
+    {
+      "path": "bin/input",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "82dd43fb0ba9d2c632c9b840d4946f7e3140f02f",
+      "size": 221,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/82dd43fb0ba9d2c632c9b840d4946f7e3140f02f"
+    },
+    {
+      "path": "bin/output",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "c122e25bc9898eb7574259938adf57534b05d298",
+      "size": 80,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/c122e25bc9898eb7574259938adf57534b05d298"
+    },
+    {
+      "path": "bin/trigger",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "107968b7a2c01c52070bb26c12748fa52e0f0f53",
+      "size": 74,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/107968b7a2c01c52070bb26c12748fa52e0f0f53"
+    },
+    {
+      "path": "bit15.asm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6d0e765b72458220e2486c8218ac3eaf1fa7576",
+      "size": 9577,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/b6d0e765b72458220e2486c8218ac3eaf1fa7576"
+    },
+    {
+      "path": "boolean-partition.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64771fd81a06a67dbb02ca5239488445a662732f",
+      "size": 1178,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/64771fd81a06a67dbb02ca5239488445a662732f"
+    },
+    {
+      "path": "chunkic(1).ghc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8276bac3e209f3011da99651f509420281617027",
+      "size": 3504,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/8276bac3e209f3011da99651f509420281617027"
+    },
+    {
+      "path": "chunkic-status.b85",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa98b5f44d04f0e9066536178a4bf4a0c4c930d1",
+      "size": 698,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/aa98b5f44d04f0e9066536178a4bf4a0c4c930d1"
+    },
+    {
+      "path": "chunkic.elf7",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56704aa08e8131bd313979ff0dfda2162273a71e",
+      "size": 758688,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/56704aa08e8131bd313979ff0dfda2162273a71e"
+    },
+    {
+      "path": "cpp",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "05b80332e4bd20d8d3e1f9150c703569961d5be3",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/05b80332e4bd20d8d3e1f9150c703569961d5be3"
+    },
+    {
+      "path": "cpp/ring.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a723c6f8acecdc43bfe90b586b13574b9a1c1fb9",
+      "size": 3032,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/a723c6f8acecdc43bfe90b586b13574b9a1c1fb9"
+    },
+    {
+      "path": "data.idx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccf9aa0c137d0dbbe14bf373283695906dbe6825",
+      "size": 1156,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/ccf9aa0c137d0dbbe14bf373283695906dbe6825"
+    },
+    {
+      "path": "data.pack",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc22bbbc0d82471dfffe1aa222f77a3e6e862c39",
+      "size": 4076,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/fc22bbbc0d82471dfffe1aa222f77a3e6e862c39"
+    },
+    {
+      "path": "default_configs (1).db",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3318e7e82684c427f831e45f7635cf86822167da",
+      "size": 12288,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/3318e7e82684c427f831e45f7635cf86822167da"
+    },
+    {
+      "path": "demo-output",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d276358dca46c212e546957ff387ed8dc56b373d",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/d276358dca46c212e546957ff387ed8dc56b373d"
+    },
+    {
+      "path": "demo-output/assert1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d91bcad54be73e96619febbbce4cb29a9ac6139",
+      "size": 1592,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/1d91bcad54be73e96619febbbce4cb29a9ac6139"
+    },
+    {
+      "path": "demo-output/assert2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a70dd3a6f67dec7b384d8d48cb52044fd712e966",
+      "size": 1239,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/a70dd3a6f67dec7b384d8d48cb52044fd712e966"
+    },
+    {
+      "path": "demo-output/assert3.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37ba97a7aba417dfed7bb77a50210897c5eea18d",
+      "size": 1891,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/37ba97a7aba417dfed7bb77a50210897c5eea18d"
+    },
+    {
+      "path": "demo-output/assert4.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa3c10c3df722d8cfd53d3996a0869b53c71afb2",
+      "size": 5413,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/aa3c10c3df722d8cfd53d3996a0869b53c71afb2"
+    },
+    {
+      "path": "demo-output/assert5.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4969d7c03ab563364c8e4f4afefb3f0139c9b8c4",
+      "size": 1007,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/4969d7c03ab563364c8e4f4afefb3f0139c9b8c4"
+    },
+    {
+      "path": "demo-output/diff.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce04f84c5396ad456d11c9460cef88841338c043",
+      "size": 15361,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/ce04f84c5396ad456d11c9460cef88841338c043"
+    },
+    {
+      "path": "demo-output/history.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00d6afd3643ec9722f2939b9d30ed2fcb7b3c1ca",
+      "size": 42412,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/00d6afd3643ec9722f2939b9d30ed2fcb7b3c1ca"
+    },
+    {
+      "path": "demo-output/observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7128e94fdfb6ebddac906eac4655bfd6f1a33b4",
+      "size": 260,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/b7128e94fdfb6ebddac906eac4655bfd6f1a33b4"
+    },
+    {
+      "path": "external_gate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ed3dd6577da8124e449a0b94b981347c2f167d4",
+      "size": 2709,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/5ed3dd6577da8124e449a0b94b981347c2f167d4"
+    },
+    {
+      "path": "fixtures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b8606300d21c1efee5fe7ce1c7962683f1d5dba3",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/b8606300d21c1efee5fe7ce1c7962683f1d5dba3"
+    },
+    {
+      "path": "fixtures/first.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43ed358d9697feb5fee65c61fd54335921cc4d00",
+      "size": 51,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/43ed358d9697feb5fee65c61fd54335921cc4d00"
+    },
+    {
+      "path": "fixtures/first.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43ed358d9697feb5fee65c61fd54335921cc4d00",
+      "size": 51,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/43ed358d9697feb5fee65c61fd54335921cc4d00"
+    },
+    {
+      "path": "fixtures/real.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "651fc62ed32a30089fdbf7210aa324e7e495e651",
+      "size": 59,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/651fc62ed32a30089fdbf7210aa324e7e495e651"
+    },
+    {
+      "path": "fixtures/third.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44a2b4a137ff7ea5ab249542499512f228e3b4f1",
+      "size": 59,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/44a2b4a137ff7ea5ab249542499512f228e3b4f1"
+    },
+    {
+      "path": "gce (1)",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1f22fbc23bb6ee67824843d6685826db10313d3",
+      "size": 5,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/c1f22fbc23bb6ee67824843d6685826db10313d3"
+    },
+    {
+      "path": "map",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "34fcae239221c9c0b0079e69d9decbedcf423808",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/34fcae239221c9c0b0079e69d9decbedcf423808"
+    },
+    {
+      "path": "map/letters.cells",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43d97782ab96db599ee16e772874788c8bebe741",
+      "size": 2359,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/43d97782ab96db599ee16e772874788c8bebe741"
+    },
+    {
+      "path": "observer (1).sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70ffaa4846c435d160c485aa197b078a57f49a29",
+      "size": 965,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/70ffaa4846c435d160c485aa197b078a57f49a29"
+    },
+    {
+      "path": "observer.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70ffaa4846c435d160c485aa197b078a57f49a29",
+      "size": 965,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/70ffaa4846c435d160c485aa197b078a57f49a29"
+    },
+    {
+      "path": "original.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b9188be25b0c9a01b9f065f5662f7f574404f03",
+      "size": 4936,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/3b9188be25b0c9a01b9f065f5662f7f574404f03"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "affacc2b654ab0f05304689bddcf8f5720b2d0cb",
+      "size": 143,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/affacc2b654ab0f05304689bddcf8f5720b2d0cb"
+    },
+    {
+      "path": "registers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "efa4f4b42923be91d20320ef790efe34d3d01ebf",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/efa4f4b42923be91d20320ef790efe34d3d01ebf"
+    },
+    {
+      "path": "registers/ignore.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34ebcd76fb9e6b2775f0cbe1a0b5524cb8723a0b",
+      "size": 230,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/34ebcd76fb9e6b2775f0cbe1a0b5524cb8723a0b"
+    },
+    {
+      "path": "registers/reg.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a8b4947f11f21495497ab86c93bf88b4969254e",
+      "size": 913,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/3a8b4947f11f21495497ab86c93bf88b4969254e"
+    },
+    {
+      "path": "registers/remainder.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b6869a3493a332b39921b01c8f09af92c6fdd18",
+      "size": 288,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/1b6869a3493a332b39921b01c8f09af92c6fdd18"
+    },
+    {
+      "path": "registers/run-46961199143.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35681b8b14b0d2b94120f5a1fcf4a71bbaf4e13e",
+      "size": 3948,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/35681b8b14b0d2b94120f5a1fcf4a71bbaf4e13e"
+    },
+    {
+      "path": "registers/saved-sources.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c362b13fd417e226159865c2fb13b38d2b338476",
+      "size": 4506,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/c362b13fd417e226159865c2fb13b38d2b338476"
+    },
+    {
+      "path": "relations.ghc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "420f7ce3cd8659126c516f48e9df9c96540734f7",
+      "size": 1637,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/420f7ce3cd8659126c516f48e9df9c96540734f7"
+    },
+    {
+      "path": "relations.nasm.b85",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afc1535b2faa7ba9855eb4a9bc8ce320878fae13",
+      "size": 15809,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/afc1535b2faa7ba9855eb4a9bc8ce320878fae13"
+    },
+    {
+      "path": "ring21.zig",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3efd71e357bf33113e98bf2731037a78c4f206c3",
+      "size": 1366,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/3efd71e357bf33113e98bf2731037a78c4f206c3"
+    },
+    {
+      "path": "runs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c1fbf7b84a612509f28faaed6d0e4253d4865070",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/c1fbf7b84a612509f28faaed6d0e4253d4865070"
+    },
+    {
+      "path": "runs/supplied",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cd98c65e25785ffdd559b6787ef48f92aca6be59",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/cd98c65e25785ffdd559b6787ef48f92aca6be59"
+    },
+    {
+      "path": "runs/supplied/cpython-3.12.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8071fdb2bda035124dc199f87ca94c89beaf16cc",
+      "size": 69321,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/8071fdb2bda035124dc199f87ca94c89beaf16cc"
+    },
+    {
+      "path": "runs/supplied/cpython-3.13.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9276a13768ac7ce6807d5058e852e1eda5f70502",
+      "size": 69315,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/9276a13768ac7ce6807d5058e852e1eda5f70502"
+    },
+    {
+      "path": "runs/supplied/summary.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7834e4e20101972c525b03a2fbbe53eb84bf4812",
+      "size": 4673,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/7834e4e20101972c525b03a2fbbe53eb84bf4812"
+    },
+    {
+      "path": "runs/supplied/test-3.12.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2d7e7925b749c1d80972ee0892a5321dd10df9c",
+      "size": 354,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/e2d7e7925b749c1d80972ee0892a5321dd10df9c"
+    },
+    {
+      "path": "runs/supplied/test-3.13.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed5855d7e1d7cb4b69dc5aa7738ed8ab644cead4",
+      "size": 354,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/ed5855d7e1d7cb4b69dc5aa7738ed8ab644cead4"
+    },
+    {
+      "path": "runs/supplied/yaml-yml.diff",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1d3c8c604531ed27a8b0236f7c773bec5f3dd46",
+      "size": 1115,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/c1d3c8c604531ed27a8b0236f7c773bec5f3dd46"
+    },
+    {
+      "path": "runtime.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc24c7ad336d96ebe9dda11be7cf17b66210e955",
+      "size": 5867,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/fc24c7ad336d96ebe9dda11be7cf17b66210e955"
+    },
+    {
+      "path": "source",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "359e41d4bec722b62829e5b0434cf2fae9121307",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/359e41d4bec722b62829e5b0434cf2fae9121307"
+    },
+    {
+      "path": "source/accumulated-original.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dddac62c68d56fd6bd85181002c8d6dfbe8e257f",
+      "size": 13221,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/dddac62c68d56fd6bd85181002c8d6dfbe8e257f"
+    },
+    {
+      "path": "source/saved",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "77117ceef62684b91c18b9d4a54256d40d0f49d9",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/77117ceef62684b91c18b9d4a54256d40d0f49d9"
+    },
+    {
+      "path": "source/saved/# Exit.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "957551d5255a9bfa034ab85219e6cfee5aafabc4",
+      "size": 2467,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/957551d5255a9bfa034ab85219e6cfee5aafabc4"
+    },
+    {
+      "path": "source/saved/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "size": 8,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/fa1385d99a319b43c06f5309d1aae9fdd3adea46"
+    },
+    {
+      "path": "source/saved/YAML.cc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afb2994ef90eb2e83046418dd39e40cf36c9d4c3",
+      "size": 9323,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/afb2994ef90eb2e83046418dd39e40cf36c9d4c3"
+    },
+    {
+      "path": "source/saved/code(1).yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20c7e8c7cb6208e3fbf41e953d436c9f0b22699b",
+      "size": 7206,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/20c7e8c7cb6208e3fbf41e953d436c9f0b22699b"
+    },
+    {
+      "path": "source/saved/code(1).yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c55a5b957d869835fc3198043bd9229284c3a74",
+      "size": 7213,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/4c55a5b957d869835fc3198043bd9229284c3a74"
+    },
+    {
+      "path": "source/saved/import turtle.ttl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47ce0b8c5ebb422a8aa86a6a216f1c1e3a17d6c5",
+      "size": 9462,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/47ce0b8c5ebb422a8aa86a6a216f1c1e3a17d6c5"
+    },
+    {
+      "path": "source/saved/stateDiagram-v2.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3b5e6175fe1ddb4b80e7f5ca9ce87261e02620b",
+      "size": 1955,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/d3b5e6175fe1ddb4b80e7f5ca9ce87261e02620b"
+    },
+    {
+      "path": "source/saved/string(1) (1)(1).raw",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf6db7d03a381d78a093b01692ed4275f84b9576",
+      "size": 1995,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/bf6db7d03a381d78a093b01692ed4275f84b9576"
+    },
+    {
+      "path": "source/saved/string(1)(2).raw",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf6db7d03a381d78a093b01692ed4275f84b9576",
+      "size": 1995,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/bf6db7d03a381d78a093b01692ed4275f84b9576"
+    },
+    {
+      "path": "source/saved/הקוד.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6008b911e330d30dc08e40c4223206919d9253fa",
+      "size": 12463,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/6008b911e330d30dc08e40c4223206919d9253fa"
+    },
+    {
+      "path": "source/saved/סידור בגיטהאב.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa0750d3c602cfe32e3c803048a13e3ad412ce73",
+      "size": 7569,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/fa0750d3c602cfe32e3c803048a13e3ad412ce73"
+    },
+    {
+      "path": "source/saved/עוד קוד.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6008b911e330d30dc08e40c4223206919d9253fa",
+      "size": 12463,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/6008b911e330d30dc08e40c4223206919d9253fa"
+    },
+    {
+      "path": "source/saved/ת א ב.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "888ec8a33432826945463091e115bc8af8141b13",
+      "size": 5730,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/888ec8a33432826945463091e115bc8af8141b13"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "11af15dc8563660e100fee920066939efad98455",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/11af15dc8563660e100fee920066939efad98455"
+    },
+    {
+      "path": "tests/test_external_gate.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db23178d281601654089526c9c3ab64509eb9477",
+      "size": 3437,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/db23178d281601654089526c9c3ab64509eb9477"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a669efc411b152908aa45bafe5ff847a8782b412",
+      "size": 3529,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/a669efc411b152908aa45bafe5ff847a8782b412"
+    },
+    {
+      "path": "tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "34c0247c9cb41a8443af50e4f608af6464351086",
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/trees/34c0247c9cb41a8443af50e4f608af6464351086"
+    },
+    {
+      "path": "tools/deck.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edb18fdd809fdc6219849cc6a8ed60833d54445e",
+      "size": 1299,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/edb18fdd809fdc6219849cc6a8ed60833d54445e"
+    },
+    {
+      "path": "tools/map.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1246b044c376f1ff17d86de50780b8d4442917a",
+      "size": 2844,
+      "url": "https://api.github.com/repos/elihu3tz/ring-map/git/blobs/d1246b044c376f1ff17d86de50780b8d4442917a"
+    }
+  ],
+  "truncated": false
+}
+
+Explain
+Chat
+
+New Chat
+
+AITOPIA
+Searched for:
+אם הכוונה ל־RØDE VideoMic: אפשר להקליט איתו שירה, אבל הוא מיועד בעיקר לדיבור ולצילום, ולא לשירה באולפן. בחדר רגיל הוא עלול לקלוט החזרי קול ורעשי חדר.
+כדי לקבל תוצאה נקייה יותר:
+
+הצב אותו על סטנד, לא על המצלמה, במרחק של כ־20–30 ס״מ מהפה.
+
+כוון מעט הצידה, ולא ישירות אל הפה, כדי לצמצם נשיפות.
+
+הקלט בחדר שקט עם וילונות, שטיחים או שמיכות שסופגות הד.
+
+כוון עוצמת הקלטה כך שהשיאים יהיו בערך ‎-12 dB‎, בלי להגיע לאדום.
+
+הפעל פילטר חיתוך נמוכים רק אם יש רעשי מזגן או רעם נמוך.
+
+
+לשירה נקייה יותר, מיקרופון דינמי כמו Shure SM58 מתאים לחדר לא מטופל; קונדנסר יכול לתת יותר פירוט, אבל קולט יותר רעשי חדר. איזה דגם VideoMic יש לך, ולאן אתה מחבר אותו?
+
+
+
+Ask original AITOPIA
+אני מחפש מיקרופון עד 500 שח להקלטת אנשים שרים ולצלם גם
+
+
+
+
+AITOPIA
+עד 500 ש״ח, הבחירה תלויה בעיקר במרחק בין המצלמה לזמרים:
+
+אם המיקרופון חייב להתחבר ישירות למצלמה או לטלפון: חפש BOYA BY-MM1 Pro. הוא מגיע בדרך כלל עם כבלים למצלמה ולטלפון, ומתאים לצילום כשנמצאים קרוב יחסית למיקרופון. הוא לא אידיאלי אם הזמרים רחוקים או אם כמה אנשים שרים יחד.
+
+אם אפשר להחזיק מיקרופון קרוב לזמר: מיקרופון דינמי כמו Behringer XM8500 יקלוט בדרך כלל שירה טוב יותר בחדר רגיל, אבל הוא צריך חיבור מתאים — לרוב ממשק אודיו או מקליט. חיבור פשוט למצלמה עלול לתת עוצמה נמוכה או לא לעבוד טוב.
+
+
+אם מדובר בכמה אנשים ששרים יחד, אל תסתמך על מיקרופון שמורכב על המצלמה: הצב מיקרופון קרוב אליהם, או הקלט בנפרד וסנכרן את האודיו עם הסרטון. כתוב לי באיזה טלפון או מצלמה אתה מצלם, והאם זה זמר אחד או קבוצה, ואמליץ על דגם וחיבור מדויקים במסגרת התקציב.
+Compare with GPT-6.1 Sol
+
+
+
+
+ios iphone 15
+
+
+
+
+AITOPIA
+
+
+
+Extract text from the Image
+
+
+
+GPT-6.1 Sol
+Guests can send one AI request per minute. Log in for higher limits. Please try again in 56 seconds. Log in or upgrade your plan for higher limits.
+Compare with AITOPIA
+
+
+
+
+You said אפשר גם איכשהו להוסיף לsdk הרצות action על הכל בכל בדיקה? בייחוד על כל מה שמכיל את התווים ברצף בring
+
+אפשר גם איכשהו להוסיף לsdk הרצות action על הכל בכל בדיקה? בייחוד על כל מה שמכיל את התווים ברצף בring
+
+
+
+GPT-6.1 Sol
+אפשר, אבל כדי להבין איך לממש את זה חסר לי קצת הקשר:
+
+באיזה SDK מדובר, ובאיזו שפה?
+
+האם הכוונה היא להריץ action על כל הפריטים בכל בדיקה, או רק על פריטים שמכילים רצף תווים מסוים?
+
+מה זה ring כאן — מבנה נתונים, שדה או המחרוזת שצריך לחפש?
+
+
+אם תשלח דוגמת קוד של בדיקה ושל ה־action, יחד עם דוגמה לרצף שרוצים לזהות, אוכל להציע שינוי מתאים.
+Compare with AITOPIA
+
+
+
+
+You said כן, **גם וגם** זה השילוב החזק ביותר עבורך: * **Google Apps Script (`gitifence` ב-`Code.gs`)** נשאר …
+
+כן, **גם וגם** זה השילוב החזק ביותר עבורך:
+
+
+
+
+* **Google Apps Script (`gitifence` ב-`Code.gs`)** נשאר כשכבת ה-Web App, ה-Webhook והטריגרים המתוזמנים בענן (ללא צורך בהקמת שרת), ומזניק אוטומטית את ההגנה על `@elihu3tz` ואת ה-Actions על כל ריפוזיטורי המכיל `ring`.
+
+* **Google Colab (עם R Runtime / Julia / `.els`)** משמש כסביבת החישוב, המדידה וההרצה המקומית-עננית — שם יש לך **R Runtime** מובנה, גישה מלאה ל-Shell (`system()` / `%%bash`), תמיכה בהתקנת/הרצת **Julia** ו-**Zig**, וכתיבה ישירה של חותמות JSONL (`name@space`) ל-Google Drive (לאותו קובץ `gitifence_k3_stamps.jsonl` ש-Apps Script קורא וכותב אליו).
+
+
+
+
+אייצר כעת סקריפט מוכן להדבקה ישירה לתוך תא ב-**Google Colab (R Runtime)** שמחובר לאותו מנגנון **K3**, אכיפת ענף `@elihu3tz` / `main` (debug), והפעלת Actions על כל ריפוזיטורי שמכיל `ring`.
+
+
+
+
+### איך לחבר "גם וגם" (Apps Script + Colab R Runtime):
+
+
+
+
+1. **שיתוף יומן החותמות ב-Google Drive:** אם תריץ ב-Colab את `googledrive::drive_auth()` (או תמפה את Drive ל-`/content/drive`), הסקריפט ב-R יכתוב את חותמות ה-JSONL הישר לתוך `/content/drive/MyDrive/gitifence_k3_stamps.jsonl` — אותו קובץ בדיוק ש-Apps Script (`Code.gs`) מעדכן.
+
+2. **הרצה מתוזמנת מול אינטראקטיבית:** השאר את `Code.gs` ב-Apps Script עבור בדיקות רקע מהירות ו-Webhooks, והשתמש ב-`gitifence_colab_r.R` ב-Colab כשאתה צריך להריץ ניתוחים ב-**R**, ליבת **Julia** או קומפילציות **Zig** בתוך `.els`.
+
+
+
+
+AITOPIA
+נראה שהטקסט נקטע באמצע. חשוב גם לתקן כמה פרטים בו לפני שממשיכים:
+
+Colab אינו מציע בדרך כלל סביבת R מובנית ורשמית. אפשר להתקין R במחברת Colab שמבוססת על Python, אך זו סביבת עבודה שצריך להגדיר ולתחזק.
+
+Apps Script ו-Colab לא חולקים קובץ מקומי. אפשר להעביר נתונים דרך Google Drive API או דרך שירות/API, בכפוף להרשאות מתאימות. הנתיב /content/drive/... קיים רק בתוך סביבת Colab לאחר חיבור Drive.
+
+חותמות JSONL אינן מפעילות מעצמן הגנה על GitHub. כדי לאכוף ענף או להפעיל Actions נדרשת אינטגרציה מפורשת עם GitHub API, וכן אסימון והרשאות מתאימות.
+
+גם הכינוי @elihu3tz ושם כמו ring אינם מספיקים כשלעצמם כדי לקבוע לאילו מאגרים יש גישה או אילו פעולות מותר לבצע.
+
+
+אפשר לבנות חיבור כזה, אבל צריך להגדיר תחילה מה בדיוק אמור לקרות—למשל, אילו מאגרים לבדוק, מה פירוש “אכיפת main”, ואיך מאמתים את בקשות ה־Webhook.
+Compare with GPT-6.1 Sol
+
+
+
+
+
+AITOPIA
+
+
+
+
+
+
+edb18fdd809fdc6219849cc6a8ed60833d54445e
+
+Group Chat
+Web Access
+
+30
+Upgrade
+
+
+
+Powered by AITOPIA 
+
+
