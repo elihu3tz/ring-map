@@ -5,6 +5,8 @@ on:
     paths:
       - external_gate.pyc
       - tests/test_external_gate.pyc
+      - external_gate.py
+      - tests/test_external_gate.py
       - .github/workflows/repython-defense.yml
   workflow_dispatch:
 permissions:
