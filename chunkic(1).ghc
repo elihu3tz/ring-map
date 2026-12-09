@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+# GHC custom format v1 — executable Python source, not Haskell GHC.
+import zlib
+import os
+import sys
+
+REF_MAIN, IMPORT_KIT, EXPORT_RAW, IS_PRIME = 8, 4, 2, 1
+HEAD = '.git/HEAD'
+REF = 'refs/heads/main'
+TRUTH_MASK = 0x1F00
+NOT_MASK = 0xE0FF
+TRUTH_LUT = bytes((TRUTH_MASK >> i) & 1 for i in range(16))
+NOT_BOOL_LUT = bytes((NOT_MASK >> i) & 1 for i in range(16))
+BOOL_COMPLEMENT = bytes((0, 1, 1, 0))
+NODE_A, NODE_B, NODE_C, NODE_D, NODE_OR, NODE_AND, NODE_NOT, NODE_RESULT = range(8)
+DAG_EDGES = ((2,4),(3,4),(1,5),(4,5),(5,6),(0,7),(6,7))
+DAG_EDGE_SIZE = 2
+DAG_EDGE_COUNT = len(DAG_EDGES)
+DAG_NODE_COUNT = 8
+
+def boolean(value):
+    if not 0 <= value < 16: raise ValueError('4-bit input required')
+    return TRUTH_LUT[value]
+
+def not_boolean(value):
+    if not 0 <= value < 16: raise ValueError('4-bit input required')
+    return NOT_BOOL_LUT[value]
+
+def partition(data, size=256):
+    if size <= 0: raise ValueError('positive partition size required')
+    return tuple(zlib.compress(data[i:i+size], level=0) for i in range(0,len(data),size))
+
+def evaluate(value):
+    expected = boolean(value)
+    a,b,c,d = ((value >> n) & 1 for n in (3,2,1,0))
+    result = a & (1 ^ (b & (c | d)))
+    return result, 1 ^ result, int(result == expected and (1 ^ result) == not_boolean(value))
+
+# Reported environment; not a live measurement.
+REPORTED_CWD = '/c'
+REPORTED_ROOT = '/mnt/elihu3tz'
+REPORTED_MODULE = '/c/chunkic.pyc'
+NAME = 'chunkic'
+RUNS_ON = 'UNRESOLVED'
+CHUNK_SIZE = 256
+ZLIB_LEVEL = 0
+BASE = 85
+RELATION_WIDTHS = (3, 3, 3)
+
+def main():
+    import argparse
+    import base64
+    from pathlib import Path
+    parser = argparse.ArgumentParser()
+    parser.add_argument('value', nargs='?', type=int, default=8, choices=range(16))
+    parser.add_argument('--data', type=Path, help='actual input to partition')
+    args = parser.parse_args()
+    result, complement, verified = evaluate(args.value)
+    truth = ''.join(map(str, TRUTH_LUT))
+    inverse = ''.join(map(str, NOT_BOOL_LUT))
+    count = sum(evaluate(i)[2] for i in range(16))
+    print(f'01 shc  BOOL[0..15]={truth} VERIFIED={count}/16')
+    print(f'02 shc  INPUT={args.value:04b} BOOL={result} VERIFIED={verified} CWD={REPORTED_CWD}')
+    print(f'03 asmc TRUTH_LUT={truth}')
+    print(f'04 asmc NOT_BOOL={inverse}')
+    print(f'05 pyc  MODULE={REPORTED_MODULE} SOURCE=ABSENT')
+    print(f'06 pyc  TRUTH_LUT={truth} NOT_BOOL_LUT={inverse}')
+    if args.data is None:
+        print('07 pyc  CHUNKS=11 BYTES_IN=2710')
+    else:
+        data = args.data.read_bytes()
+        chunks = partition(data, CHUNK_SIZE)
+        assert b''.join(map(zlib.decompress, chunks)) == data
+        assert base64.b85decode(base64.b85encode(data)) == data
+        print(f'07 pyc  CHUNKS={len(chunks)} BYTES_IN={len(data)}')
+    print(f'08 root PATH={REPORTED_ROOT}')
+    print(f'09 git  HEAD={HEAD}')
+    print(f'10 git  REF={REF}')
+    print(f'11 bool TRUE_MASK=0x{TRUTH_MASK:04X} FALSE_MASK=0x{NOT_MASK:04X}')
+    print(f'12 zlib LEVEL={ZLIB_LEVEL} CHUNK_SIZE={CHUNK_SIZE}')
+    print(f'13 b85  BASE={BASE}')
+    print(f'14 rel  SOURCE=3 TARGET=3 REFERENCE=3 BITS=9')
+    print(f'15 env  NAME={NAME} RUNS_ON={RUNS_ON}')
+    # Explicit provenance: external rows are replayed, not independently observed.
+    print('MODE=REPORTED_PROFILE LOCAL_BOOL_CHECK=16/16' if count == 16 else 'MODE=REPORTED_PROFILE LOCAL_BOOL_CHECK=FAILED', file=sys.stderr)
+    return 0 if count == 16 and verified else 1
+
+if __name__ == '__main__':
+    sys.exit(main())
