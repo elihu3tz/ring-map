@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+# GHC custom format v1 — executable Python source, not Haskell GHC.
+import zlib
+import os
+import sys
+
+REF_MAIN, IMPORT_KIT, EXPORT_RAW, IS_PRIME = 8, 4, 2, 1
+HEAD = '.git/HEAD'
+REF = 'refs/heads/main'
+TRUTH_MASK = 0x1F00
+NOT_MASK = 0xE0FF
+TRUTH_LUT = bytes((TRUTH_MASK >> i) & 1 for i in range(16))
+NOT_BOOL_LUT = bytes((NOT_MASK >> i) & 1 for i in range(16))
+BOOL_COMPLEMENT = bytes((0, 1, 1, 0))
+NODE_A, NODE_B, NODE_C, NODE_D, NODE_OR, NODE_AND, NODE_NOT, NODE_RESULT = range(8)
+DAG_EDGES = ((2,4),(3,4),(1,5),(4,5),(5,6),(0,7),(6,7))
+DAG_EDGE_SIZE = 2
+DAG_EDGE_COUNT = len(DAG_EDGES)
+DAG_NODE_COUNT = 8
+
+def boolean(value):
+    if not 0 <= value < 16: raise ValueError('4-bit input required')
+    return TRUTH_LUT[value]
+
+def not_boolean(value):
+    if not 0 <= value < 16: raise ValueError('4-bit input required')
+    return NOT_BOOL_LUT[value]
+
+def partition(data, size=256):
+    if size <= 0: raise ValueError('positive partition size required')
+    return tuple(zlib.compress(data[i:i+size], level=0) for i in range(0,len(data),size))
+
+def evaluate(value):
+    expected = boolean(value)
+    a,b,c,d = ((value >> n) & 1 for n in (3,2,1,0))
+    result = a & (1 ^ (b & (c | d)))
+    return result, 1 ^ result, int(result == expected and (1 ^ result) == not_boolean(value))
+
+def main():
+    value = int(sys.argv[1]) if len(sys.argv)>1 else 8
+    result, complement, verified = evaluate(value)
+    print(f'CWD={os.getcwd()}\nHEAD={HEAD}\nREF={REF}\nINPUT={value:04b}\nBOOL={result}\nNOT_BOOL={complement}\nVERIFIED={verified}')
+    return 0 if verified else 1
+
+if __name__ == '__main__':
+    sys.exit(main())
